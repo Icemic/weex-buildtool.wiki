@@ -39,9 +39,9 @@ build init android -url ***(github 仓库地址)
 ### 注意点
 1. 源码中成对出现的注释不能删除（解析修改配置会使用到）比如：
 ```
-        /** don' t delete or edit it, it will be used while packaging */
-        /** weex package prevent decompile head */
-        /** weex package prevent decompile tail */
+/** don' t delete or edit it, it will be used while packaging */
+/** weex package prevent decompile head */
+/** weex package prevent decompile tail */
 ```
 
 2. 源码中WXApplication中提示无用的导入不能删除（后面加固会使用到） 比如：

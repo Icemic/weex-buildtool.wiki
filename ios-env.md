@@ -20,9 +20,9 @@ If you have install `ruby` less than `2.3`, you can install a latest version via
 
 #### Install `ruby` via `rvm`
 
-[rvm](https://rvm.io/)是一个命令行工具，可以提供一个多版本ruby环境的管理和切换
+Introduce to [rvm](https://rvm.io/).
 
-- rvm 安装
+- Install rvm
 
 ```shell
 $ curl -L get.rvm.io | bash -s stable
@@ -30,47 +30,45 @@ $ source ~/.bashrc
 $ source ~/.bash_profile
 ```
 
-- 修改 rvm 的 Ruby 安装源到国内的[淘宝镜像服务器](https://ruby.taobao.org/)，这样能提高安装速度。
+- *(optional)* Switch to [Taobao Ruby Mirror](https://ruby.taobao.org/), to get a more stable and fast connection in China.
 
 ```shell
 $ sed -i -e 's/ftp\.ruby-lang\.org\/pub\/ruby/ruby\.taobao\.org\/mirrors\/ruby/g' ~/.rvm/config/db
 ```
-- ruby的安装与切换
+- Use rvm
 
 ```shell
-#安装一个ruby版本
+# Install a specific version of ruby
 $ rvm install 2.3.0
 
-#使用一个ruby版本
+# Switch to the version
 $ rvm use 2.3.0
 
-#查询已安装的ruby
+# List all version installed
 $ rvm list
 
 ```
 
-#### 使用`brew`安装`ruby`：
-
-- 命令行安装ruby
+#### Install `ruby` via `brew`
 
 ```shell
 $ brew update
 $ brew install ruby
 ```
 
-- 设置环境变量
+- Set environment variables
 
-不需要删除原本ruby的环境变量`/usr/bin/ruby`，只需要更改 PATH 环境变量，将`/usr/local/bin`添加到 PATH 的前面，这样系统就会首先用找到`/usr/local/bin`路径下我们用`brew`安装的`ruby`。
+Add `/usr/local/bin` to the beginning of `PATH`, so that you don't have to delete `/usr/bin/ruby`.
 
-打开自己目录下的 `.profile` 或者 `.bashrc` 或者 `.bash_profile` 文件，如我的位置：` /Users/huguang/.profile `，用vim打开。
+Open `.profile`, `.bashrc` or `.bash_profile` in user home (ex. `/Users/huguang/.profile`), add the following content to the end of file.
 
-在文件末尾加入：
 ```
 # for brew install
 
 export PATH=/usr/local/bin:$PATH
 
 ```
+
 然后重启终端，就可以使用新版本ruby。
 
 检验一下：

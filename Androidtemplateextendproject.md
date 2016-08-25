@@ -8,6 +8,8 @@ Weex打包工具使用的Android模板是支持自定义扩展的，用户只要
 2. 自定义模版可新增模块，但不能删除或修改源工程模版主目录结构、内容
 
 ### 源工程目录结构
+
+```
 WeexAndroidTemplate
 ｜
 ｜－1. commons(常用工具模块)
@@ -23,6 +25,7 @@ WeexAndroidTemplate
 ｜－－3.6 app（源代码）
 ｜－－－－3.6.1 build.gradle（项目依赖配置）
 ｜－－－－3.6.2 src（源代码）
+```
 
 ### 扩展步骤
 1. clone源工程或download源码[源工程Github地址](https://github.com/liujiescut/WeexAndroidTemplate.git)

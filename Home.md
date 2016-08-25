@@ -1,18 +1,16 @@
-# 主页
+# Index
 
 Welcome to the weex-buildtool wiki!
 
-## Documents
-- [Readme](readme)
 
-## 用户文档
-- [用户配置文档](user-configure)
-- 模板工程
-  - [Android模版扩展文档](AndroidTemplateExtendProject)
-  - [iOS模板扩展文档](iOSTemplateExtendProject)
-- 环境配置
-  - [iOS环境配置](ios-env)
-  - [Android环境配置](android-env)
-- 证书及签名
-  - [Android签名文件生成](android-keystore-generation)
-  - [iOS签名证书](http://www.jianshu.com/p/9d9e3699515e)
+- [Readme](readme)
+- [User Configure](user-configure)
+- Template Project
+  - [Android](AndroidTemplateExtendProject)
+  - [iOS](iOSTemplateExtendProject)
+- Environment Settings
+  - [Android](android-env)
+  - [iOS](ios-env)
+- Certificate & Signature
+  - [How to generate a keystore for Android](android-keystore-generation)
+  - [About iOS certificate](http://www.jianshu.com/p/9d9e3699515e)

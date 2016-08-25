@@ -3,7 +3,7 @@
 运行iOS打包需要以下环境：
 
 - 安装 `Xcode`
-- 安装 [Cocoapods](https://guides.cocoapods.org/)
+- 安装 [Cocoapods] (https://guides.cocoapods.org/)
 
 ## Xcode安装
 

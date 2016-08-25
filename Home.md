@@ -3,10 +3,9 @@
 Welcome to the weex-buildtool wiki!
 
 ## Documents
-- [Readme](readme-en)
+- [Readme](readme)
 
 ## 用户文档
-- [用户使用手册](readme)
 - [用户配置文档](user-configure)
 - 模板工程
   - [Android模版扩展文档](AndroidTemplateExtendProject)

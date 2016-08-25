@@ -66,47 +66,57 @@ Open `.profile`, `.bashrc` or `.bash_profile` in user home (ex. `/Users/huguang/
 # for brew install
 
 export PATH=/usr/local/bin:$PATH
-
 ```
 
-然后重启终端，就可以使用新版本ruby。
-
-检验一下：
+Restart your terminal, and check:
 
 ```shell
 $ ruby --version
 ruby 2.3.0p0 (2015-12-25 revision 53290) [x86_64-darwin15]
 
 $ which ruby
-/usr/local/bin/ruby                 注意：系统的是 /usr/bin/ruby
+/usr/local/bin/ruby
 ```
 
-#### 安装 `Cocoapods `
-安装好`Ruby`环境后，通过命令行安装`CocoaPods`：
+#### Install Cocoapods
 
 ```
 $ sudo gem install cocoapods
 ```
-如果网络情况不好，可以使用`gem`的[taobao镜像](https://ruby.taobao.org/)。
+
+You can use [Taobao GEM Mirror](https://ruby.taobao.org/) too, for a better net connection.
 
 ```shell
 $ gem sources --add https://ruby.taobao.org/ --remove https://rubygems.org/
+
+# Make sure only ruby.taobao.org exists.
 $ gem sources -l
 *** CURRENT SOURCES ***
 
 https://ruby.taobao.org
-# 请确保只有 ruby.taobao.org
+
 $ gem install rails
 ```
 
-安装好`cocoapods`后，需要在bash运行`$ pod setup`，如果接下来正常运行，则忽略以下步骤。
-
-在执行这个命令时，有可能卡在下载repo的阶段（要下载一个将近300M的仓库文件）。
+Don't forget to run `$ pod setup`.
 
 ```shell
 $ pod setup
 Setting up CocoaPods master repo
 ```
+
+If you are trapped in downloading, try to follow it:
+
+** Plan A **
+
+```shell
+$ cd ~/.cocoapods/repos
+$ git clone https://github.com/CocoaPods/Specs.git
+```
+
+** Plan B **
+
+- Downloading `.zip` file from [CocoaPods repo](https://github.com/CocoaPods/Specs)
 
 通过手动方式解决这个问题，直接在`~/.cocoapods/repos`目录下运行`$ git clone https://github.com/CocoaPods/Specs.git`。
 

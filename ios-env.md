@@ -1,26 +1,24 @@
-# iOS打包环境要求
+# Configure for iOS
 
-运行iOS打包需要以下环境：
-
-- 安装 `Xcode`
-- 安装[Cocoapods](https://guides.cocoapods.org)
+- Install `Xcode`
+- Install [Cocoapods](https://guides.cocoapods.org)
 
 
-## Xcode安装
+## Install Xcode
 
-`Mac` 直接通过 `App Store` 进行安装。
+You should install it via `App Store`.
 
-## Cocoapods安装 & 配置
+## Install & configure cocoapods
 
-CocoaPods构建在`Ruby`环境，要求`Ruby`版本大于`2.2`。
+Make sure you have `ruby` installed in your mac, and its version must greater than `2.2`, or you should install/update it.
 
-### Ruby安装
+### Install Ruby
 
-如果`Ruby`版本小于`2.3`可以通过[ rvm ](http://www.rvm.io/)和[ brew ](http://brew.sh/)等工具进行安装，推荐使用`rvm`安装。
+If you have install `ruby` less than `2.3`, you can install a latest version via [ rvm ](http://www.rvm.io/) or [ brew ](http://brew.sh/). `rvm` is recommended.
 
-`rvm`提供`Ruby`环境切换功能，如果使用`Homebrew`安装，要手动加入环境变量，否则不能改变`Ruby`版本。
+`rvm` supplies the function to switch `ruby` version. If you have to use `homebrew`, you must edit your environment by manual.
 
-#### 使用`rvm`安装`ruby`
+#### Install `ruby` via `rvm`
 
 [rvm](https://rvm.io/)是一个命令行工具，可以提供一个多版本ruby环境的管理和切换
 

@@ -7,7 +7,7 @@
 - Install [Android SDK (or Android Studio)](https://developer.android.com/studio/index.html)
 - Default path of SDK will be `C:\Users\<your name>\AppData\Local\Android\sdk`. You need do nothing if you choose default config, or you have to set the following environment variables:
 
-```powershell
+```shell
 set ANDROID_HOME=<android sdk path>
 set Path=%JAVA_HOME%\bin;%ANDROID_HOME%\tools;ANDROID_HOME\platform-tools;%Path%
 ```

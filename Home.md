@@ -8,15 +8,10 @@ Welcome to the weex-buildtool wiki!
 ## 用户文档
 - [用户使用手册](readme)
 - [用户配置文档](user-configure)
-- 模拟器
-  - [ios 模拟器](antu-simctl)
 - 模板工程
-  - [Android模版工程](AndroidTemplateProject)
   - [Android模版扩展文档](AndroidTemplateExtendProject)
-  - [iOS模版工程](http://aligitlab.oss-cn-hangzhou-zmf.aliyuncs.com/uploads/seal/pakeex/f251539ca3771b3e19f06c28161acbb6/iOS%E6%89%93%E5%8C%85%E6%B5%81%E7%A8%8B.html)
   - [iOS模板扩展文档](iOSTemplateExtendProject)
 - 命令行
-  - [用户命令解析](userinterface)
   - [命令行使用](cliusage)
 - 环境配置
   - [iOS环境配置](ios-env)

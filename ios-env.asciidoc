@@ -1,0 +1,126 @@
+# iOS打包环境要求
+
+运行iOS打包需要以下环境：
+- 安装`Xcode`
+- 安装[Cocoapods](https://guides.cocoapods.org/)
+
+## Xcode安装
+
+`Mac`直接通过`App Store`进行安装。
+
+## Cocoapods安装 & 配置
+
+CocoaPods构建在`Ruby`环境，要求`Ruby`版本大于`2.2`。
+
+### Ruby安装
+
+如果`Ruby`版本小于`2.3`可以通过[ rvm ](http://www.rvm.io/)和[ brew ](http://brew.sh/)等工具进行安装，推荐使用`rvm`安装。
+
+`rvm`提供`Ruby`环境切换功能，如果使用`Homebrew`安装，要手动加入环境变量，否则不能改变`Ruby`版本。
+
+#### 使用`rvm`安装`ruby`
+
+[rvm](https://rvm.io/)是一个命令行工具，可以提供一个多版本ruby环境的管理和切换
+
+- rvm 安装
+
+```shell
+$ curl -L get.rvm.io | bash -s stable
+$ source ~/.bashrc
+$ source ~/.bash_profile
+```
+
+- 修改 rvm 的 Ruby 安装源到国内的[淘宝镜像服务器](https://ruby.taobao.org/)，这样能提高安装速度。
+
+```shell
+$ sed -i -e 's/ftp\.ruby-lang\.org\/pub\/ruby/ruby\.taobao\.org\/mirrors\/ruby/g' ~/.rvm/config/db
+```
+- ruby的安装与切换
+
+```shell
+#安装一个ruby版本
+$ rvm install 2.3.0
+
+#使用一个ruby版本
+$ rvm use 2.3.0
+
+#查询已安装的ruby
+$ rvm list
+
+```
+
+#### 使用`brew`安装`ruby`：
+
+- 命令行安装ruby
+
+```shell
+$ brew update
+$ brew install ruby
+```
+
+- 设置环境变量
+
+不需要删除原本ruby的环境变量`/usr/bin/ruby`，只需要更改 PATH 环境变量，将`/usr/local/bin`添加到 PATH 的前面，这样系统就会首先用找到`/usr/local/bin`路径下我们用`brew`安装的`ruby`。
+
+打开自己目录下的 `.profile` 或者 `.bashrc` 或者 `.bash_profile` 文件，如我的位置：` /Users/huguang/.profile `，用vim打开。
+
+在文件末尾加入：
+```
+# for brew install
+
+export PATH=/usr/local/bin:$PATH
+
+```
+然后重启终端，就可以使用新版本ruby。
+
+检验一下：
+
+```shell
+$ ruby --version
+ruby 2.3.0p0 (2015-12-25 revision 53290) [x86_64-darwin15]
+
+$ which ruby
+/usr/local/bin/ruby                 注意：系统的是 /usr/bin/ruby
+```
+
+#### 安装 `Cocoapods `
+安装好`Ruby`环境后，通过命令行安装`CocoaPods`：
+
+```
+$ sudo gem install cocoapods
+```
+如果网络情况不好，可以使用`gem`的[taobao镜像](https://ruby.taobao.org/)。
+
+```shell
+$ gem sources --add https://ruby.taobao.org/ --remove https://rubygems.org/
+$ gem sources -l
+*** CURRENT SOURCES ***
+
+https://ruby.taobao.org
+# 请确保只有 ruby.taobao.org
+$ gem install rails
+```
+
+安装好`cocoapods`后，需要在bash运行`$ pod setup`，如果接下来正常运行，则忽略以下步骤。
+
+在执行这个命令时，有可能卡在下载repo的阶段（要下载一个将近300M的仓库文件）。
+
+```shell
+$ pod setup
+Setting up CocoaPods master repo
+```
+
+通过手动方式解决这个问题，直接在`~/.cocoapods/repos`目录下运行`$ git clone https://github.com/CocoaPods/Specs.git`。
+
+如果还是无法下载，直接从[CocoaPods仓库](https://github.com/CocoaPods/Specs)下载`zip`包：
+```
+https://github.com/CocoaPods/Specs
+```
+解压文件夹到`~/.cocoapods/repos`目录下，把文件夹名改为`master`，在`master`目录中执行：
+```
+$ git init
+$ git remote add origin https://github.com/CocoaPods/Specs.git
+```
+这一步是关联远程仓库，如果不做，pod会提示无法检测更新，需要修复。
+
+关联到远程仓库之后，就可以在iOS工程下运行`pod install`等相关命令安装依赖。

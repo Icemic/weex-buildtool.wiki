@@ -10,8 +10,6 @@ Welcome to the weex-buildtool wiki!
 - 模板工程
   - [Android模版扩展文档](AndroidTemplateExtendProject)
   - [iOS模板扩展文档](iOSTemplateExtendProject)
-- 命令行
-  - [命令行使用](cliusage)
 - 环境配置
   - [iOS环境配置](ios-env)
   - [Android环境配置](android-env)
